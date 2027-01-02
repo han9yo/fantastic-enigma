@@ -27,7 +27,7 @@ const TRAIL = (() => {
     // 아직 못 가는 곳의 구름
     const cg = new THREE.IcosahedronGeometry(1, 2), cm = new THREE.MeshStandardMaterial({ color: lin('#e8dfe8'), transparent: true, opacity: .86, roughness: 1, emissive: lin('#6a5a70'), emissiveIntensity: .25, depthWrite: true }), cl = []; for (let i = 0; i < 78; i++) { const a = i % 2 ? 1 : -1, z = 3.4 - R0() * 41; cl.push([a * (2.4 + R0() * 6.5), 1.9 + R0() * 1.1, z, .7 + R0() * 1.0, R0() * 6]); } const cm2 = new THREE.InstancedMesh(cg, cm, cl.length); cm2.frustumCulled = false; g.add(cm2); l.push(t => { cl.forEach(([x, y, z, r, o], i) => cm2.setMatrixAt(i, M_.makeScale(r * 1.5, r * .75, r).setPosition(x + Math.sin(t * .22 + o) * .6, y + Math.sin(t * .4 + o) * .1, z))); cm2.instanceMatrix.needsUpdate = true; });
     const ring = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.28, 36).rotateX(-H), glow('#ffd257', 1.3)); ring.material.transparent = true; ring.material.depthWrite = false; g.add(ring); T.ring = ring; l.push(t => { ring.scale.setScalar(1 + Math.sin(t * 3) * .07); ring.material.opacity = .75 + Math.sin(t * 3) * .2; });
-    hero = soldier('hero'); const hw = new THREE.Group(); hw.add(hero.g); hw.scale.setScalar(.72); g.add(hw); T.hero = hw; l.push(t => hero.pose(t + 4, 'idle'));
+    hero = soldier('sniper'); const hw = new THREE.Group(); hw.add(hero.g); hw.scale.setScalar(.72); g.add(hw); T.hero = hw; l.push(t => hero.pose(t + 4, 'idle'));
     return { s, tick: t => { l.forEach(f => f(t)); } };
   };
   // upto: 지금까지 깬 스테이지 수

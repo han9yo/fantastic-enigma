@@ -1,0 +1,31 @@
+// 강철과 금테 차림: 단추 틀, 메뉴 아이콘, 큰 제목. 모양과 색을 바꾸려면 여기만 고침
+const ICON={ // 64칸 안의 그림
+sword:'<path d="M45 11l7 1 1 7-22 22-8-8zM19 33l12 12-3 3-4-3-7 8-6-6 8-7-3-4z"/>',
+cross:'<path d="M12 11l7 1 15 17-5 5L13 18zM52 11l-7 1-26 28-4-3-3 3 6 5-7 7 5 5 7-7 5 6 3-3-3-4 25-25z"/><path d="M36 38l5-5 6 6 3-3 4 4-4 4 6 7-5 5-7-7-5 5-3-3 4-4z"/>',
+gear:'<path fill-rule="evenodd" d="M28 11h8l1.5 6 4.5 2 5.5-3 5.5 5.5-3 5.5 2 4.5 6 1.500v8l-6 1.5-2 4.5 3 5.5-5.5 5.5-5.5-3-4.5 2-1.5 6h-8l-1.5-6-4.5-2-5.5 3-5.5-5.5 3-5.5-2-4.5-6-1.500v-8l6-1.5 2-4.5-3-5.5 5.5-5.5 5.5 3 4.5-2zM32 28a8.5 8.5 0 100 17 8.5 8.5 0 000-17z" transform="translate(3.2 -.3) scale(.9)"/>',
+full:'<path d="M14 27V14h13l-4.5 4.5 7 7-4 4-7-7zM50 27V14H37l4.5 4.5-7 7 4 4 7-7zM14 37v13h13l-4.5-4.5 7-7-4-4-7 7zM50 37v13H37l4.5-4.5-7-7 4-4 7 7z"/>',
+horn:'<path d="M12 27h9l15-12v34L21 37h-9zM41 24q6 8 0 16l4 3q9-11 0-22zM48 17q11 15 0 30l4 3q14-18 0-36z"/>',
+drum:'<path d="M26 14l24-4v30a7.5 6 0 11-5-5.700V21l-14 2.400V45a7.5 6 0 11-5-5.700z"/>',
+gem:'<path d="M32 9l14 13-4 25-10 8-10-8-4-25z"/><path d="M32 9l-5 15 5 31M32 9l5 15-5 31M18 22l9 2h10l9-2" fill="none" stroke="#5a2f08" stroke-width="2"/>',
+time:'<path d="M18 11h28v5h-3c0 9-3 12-8 16 5 4 8 7 8 16h3v5H18v-5h3c0-9 3-12 8-16-5-4-8-7-8-16h-3z"/><path d="M25 46c2-5 5-6 7-9 2 3 5 4 7 9z" fill="#7c2a10"/>',
+skull:'<path fill-rule="evenodd" d="M32 11c12 0 19 8 19 18 0 6-3 10-7 12v9H20v-9c-4-2-7-6-7-12 0-10 7-18 19-18zM24 27a5 5 0 100 10 5 5 0 000-10zm16 0a5 5 0 100 10 5 5 0 000-10zM32 37l-3 5h6zM27 45v5h2v-5zm8 0v5h2v-5z"/>',
+map:'<path d="M12 17l12-5 16 5 12-5v35l-12 5-16-5-12 5z"/><path d="M24 12v35M40 17v35" stroke="#5a2f08" stroke-width="2"/><path d="M17 40l6-7 7 3 8-11" stroke="#8a1a0c" stroke-width="3" fill="none" stroke-dasharray="4 3"/>',
+again:'<path d="M32 13a19 19 0 11-18 13l6 2a12.5 12.5 0 1012-8.500V27L19 16 32 6z"/>',
+lock:'<path fill-rule="evenodd" d="M20 29v-6a12 12 0 0124 0v6h4v23H16V29zm6 0h12v-6a6 6 0 00-12 0zM32 36a4 4 0 00-2 7.500V47h4v-3.500A4 4 0 0032 36z"/>',
+back:'<path d="M30 13v11h21v16H30v11L11 32z"/>',home:'<path d="M12 52V20h7v5h6v-5h14v5h6v-5h7v32H38v-8a6 6 0 00-12 0v8zM30 18V9l11 4-7 3v2z"/>',
+star:'<path d="M32 8l7.2 15.6 17 2-12.6 11.6 3.4 16.8-15-8.4-15 8.4 3.4-16.800L7.8 25.600l17-2z"/>',
+eye:'<path fill-rule="evenodd" d="M8 32q24-32 48 0-24 32-48 0zm24-10a10 10 0 100 20 10 10 0 000-20zm0 5a5 5 0 110 10 5 5 0 010-10z"/>'};
+{
+const url = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`, set = (k, s) => document.documentElement.style.setProperty(k, url(s)), X = 'xmlns="http://www.w3.org/2000/svg"';
+const G = '<linearGradient id="g" x2="0" y2="1"><stop stop-color="#fff6cf"/><stop offset=".45" stop-color="#f3bd4e"/><stop offset=".55" stop-color="#c17c1f"/><stop offset="1" stop-color="#f0b84c"/></linearGradient>';
+const draw = (k, c) => `<g fill="${c || 'url(#g)'}" stroke="#1a0e04" stroke-width="2.4" stroke-linejoin="round">${ICON[k]}</g>`;
+for (const k in ICON) { set('--i-' + k, `<svg ${X} viewBox="6 6 52 52"><defs>${G}</defs>${draw(k)}</svg>`);
+  for (const [n, a, b] of [['m', '#5b6675', '#12151a'], ['r', '#e2553a', '#4f0906']]) set(`--${n}-${k}`, `<svg ${X} viewBox="0 0 64 64"><defs>${G}<radialGradient id="d" cy=".25"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="#0c0a08"/><circle cx="32" cy="32" r="29.5" fill="url(#g)"/><circle cx="32" cy="32" r="25.5" fill="#1a0f05"/><circle cx="32" cy="32" r="24.5" fill="url(#d)"/><g transform="translate(11.5 11.5) scale(.64)">${draw(k)}</g></svg>`); }
+set('--i-star0', `<svg ${X} viewBox="6 6 52 52">${draw('star', '#3a3f47')}</svg>`);
+// 모서리를 깎은 틀. 아홉 칸으로 나눠 늘여 씀
+const cut = (d, c) => `M${d + c} ${d}H${96 - d - c}L${96 - d} ${d + c}V${96 - d - c}L${96 - d - c} ${96 - d}H${d + c}L${d} ${96 - d - c}V${d + c}Z`;
+const frame = (k, a, b, hi = .18) => set(k, `<svg ${X} width="96" height="96"><defs><linearGradient id="e" x2="0" y2="1"><stop stop-color="#ffeaa6"/><stop offset=".3" stop-color="#c98d31"/><stop offset=".65" stop-color="#6e430f"/><stop offset="1" stop-color="#d9a047"/></linearGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="h" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="${hi}"/><stop offset=".49" stop-color="#fff" stop-opacity="${hi * .35}"/><stop offset=".5" stop-opacity=".16"/><stop offset=".8" stop-opacity="0"/></linearGradient></defs><path d="${cut(0, 15)}" fill="#1a0f05"/><path d="${cut(1, 14.6)}" fill="url(#e)"/><path d="${cut(5, 13)}" fill="#120b05"/><path d="${cut(6, 12.6)}" fill="url(#f)"/><path d="${cut(6, 12.6)}" fill="url(#h)"/></svg>`);
+frame('--steel', '#47515e', '#1b2028'); frame('--red', '#bf3520', '#5c0d08'); frame('--goldf', '#f3c257', '#9a6119', .3); frame('--panel', '#2d333d', '#14171c', .06);
+}
+// 큰 제목 글자: 금, 붉은색
+const TITLE = (() => { let n = 0; return (t, w, h, fs, red, sp = 0) => { const q = 'tt' + n++, x = w / 2 + sp / 2, y = h * .8, A = `x="${x}" y="${y}"`; return `<svg viewBox="0 0 ${w} ${h + 8}" role="img" aria-label="${t}"><defs><linearGradient id="${q}g" x2="0" y2="1">${(red ? [['#ffc0a0', 0], ['#e8462a', .48], ['#8a1109', .57], ['#d8351c', 1]] : [['#fff6cf', 0], ['#f3bd4e', .45], ['#c17c1f', .55], ['#f0b84c', 1]]).map(([c, o]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient><filter id="${q}b" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation=".8" result="b"/><feSpecularLighting in="b" surfaceScale="2.5" specularConstant=".7" specularExponent="22" lighting-color="#fff6d8" result="s"><feDistantLight azimuth="235" elevation="42"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="s"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s"/></feMerge></filter></defs><g font-family="Black Han Sans, sans-serif" font-weight="400" font-size="${fs}" text-anchor="middle" letter-spacing="${sp}" stroke-linejoin="round"><text x="${x}" y="${y + 4}" fill="#120805" stroke="#120805" stroke-width="15">${t}</text><text ${A} fill="none" stroke="${red ? '#1c0302' : '#2a1204'}" stroke-width="5">${t}</text><text ${A} fill="url(#${q}g)" filter="url(#${q}b)">${t}</text></g></svg>`; }; })();
